@@ -44,7 +44,8 @@ function rowHeight(students: number, small: boolean): number {
 }
 
 const Bars = memo(function Bars({ rows, setup, extra, pitch, x }: { rows: readonly Row[]; setup: Setup; extra: number; pitch: number; x: (s: number) => number }) {
-  const thick = pitch >= 1.75 ? pitch - 0.6 : pitch;
+  // Separate lines while there is room. Below that they overlap a little, or the screen draws pale seams between them.
+  const thick = pitch >= 1.75 ? pitch - 0.4 : pitch + 0.6;
   const end = (setup.length - setup.cleanup + extra) * 60;
   return (
     <g>
