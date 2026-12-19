@@ -28,7 +28,7 @@ It matters for what gets eaten. In a study of 1,001 students in grades 3 to 8, t
 | **Brief** | One printed page with the finding, the chart, the fixes, the method, its limits and the sources. Also copies as text for an email. |
 | **Practice** | A one-minute pretend line that scores your counting, so you can try it at a desk. |
 
-It counts trays, not people. No names, photos, sound or account, and nothing leaves the phone. A content security policy blocks the page from contacting any other site.
+It counts trays, not people. No names, photos, sound or account, and nothing leaves the phone. A content security policy stops the page from loading anything from another site or sending anything to one.
 
 ## How it works
 
@@ -64,7 +64,7 @@ Needs Node 20 or newer, and Chrome for the browser checks.
 ```
 npm ci
 npm run dev        # work on it
-npm test           # 51 unit tests
+npm test           # unit tests
 npm run build      # the finished site, in dist/
 npm run e2e        # use the finished site in a real browser
 npm run validate   # redo the accuracy checks (about a minute)

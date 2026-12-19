@@ -1,6 +1,6 @@
 # The code in plain language
 
-The path of one lunch through the app, file by file. Read the engine first: it is about 500 lines and holds every idea.
+The path of one lunch through the app, file by file. Read the engine first: it is about 650 lines and holds every idea.
 
 ## The engine (`src/engine/`)
 
@@ -23,9 +23,9 @@ Between two looks, the new people are spread out evenly. Then *first come, first
 **Warnings.** `findNotes` looks for numbers that cannot be true together: a line that shrank by 60 while 6 trays came out, or no tray for two minutes while people waited. Fewer than 30 trays means no percentage in the brief.
 
 ### `simulate.ts`: trying a fix
-`serve` is the whole queue in eight lines. Each person goes to the register that is free soonest. They start when they arrive or when it is free, whichever is later.
+`serve` is the whole queue, in a few lines. Each person goes to the register that is free soonest. They start when they arrive or when it is free, whichever is later.
 
-`oneLunch` plays one day. Every counted student shows up 0, 1, 2 or 3 times, once on average, and up to 30 seconds earlier or later. That gives the ups and downs of a normal week. Register times are drawn from the counted ones. Then the fix is applied:
+`oneLunch` plays one day. Every counted student shows up 0, 1, 2 or more times, once on average, and up to 30 seconds earlier or later. That gives the ups and downs of a normal week. Register times are drawn from the counted ones. Then the fix is applied:
 
 - more registers: `serve` gets more of them
 - a longer lunch: the last bell moves
