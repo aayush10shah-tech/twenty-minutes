@@ -6,7 +6,7 @@ Twenty Minutes turns a phone into a lunch line counter. One person stands near t
 
 **Try it: https://aayush10shah-tech.github.io/twenty-minutes/** (the [sample day](https://aayush10shah-tech.github.io/twenty-minutes/#/seat/sample) needs no counting)
 
-![The sample day: 61 of 176 students got 20 minutes](submission/screenshots/02-time-to-eat.png)
+![The sample day: 61 of 176 students got 20 minutes](docs/screenshots/02-time-to-eat.png)
 
 Built for [Cosmo Hacks 2026](https://cosmohacks.devpost.com/), Middle/High School division. Theme: Tech for Student & Community Life.
 
