@@ -134,7 +134,8 @@ export function whatItTakes(day: Day, target = 0.9, runs = 150): Need[] {
   };
   const lines = smallest(6, (n) => ({ lines: n }));
   const minutes = smallest(30, (n) => ({ minutes: n }));
-  const both = smallest(30, (n) => ({ lines: 1, minutes: n }));
+  // A mix only makes sense when neither half of it is enough alone.
+  const both = lines === 1 || minutes === 1 ? null : smallest(30, (n) => ({ lines: 1, minutes: n }));
   const waves = smallest(6, (n) => ({ waves: n * 5 }));
   // One grab-and-go table gets its own long line when too many use it, so here every size is tried.
   const quick = [2, 3, 4, 5, 6, 7].find((n) => enough({ quick: n / 10 })) ?? null;
@@ -143,7 +144,7 @@ export function whatItTakes(day: Day, target = 0.9, runs = 150): Need[] {
   return [
     { id: 'lines', name: 'More registers', text: lines === null ? null : many(lines, 'register') },
     { id: 'minutes', name: 'A longer lunch', text: minutes === null ? null : many(minutes, 'minute') },
-    { id: 'both', name: 'A bit of both', text: both === null ? null : `1 more register and ${many(both, 'minute')}` },
+    ...(both === null ? [] : [{ id: 'both', name: 'A bit of both', text: `1 more register and ${many(both, 'minute')}` }]),
     { id: 'waves', name: 'Two waves', text: waves === null ? null : `two waves ${waves * 5} minutes apart` },
     { id: 'quick', name: 'Grab-and-go', text: quick === null ? null : `a packed-lunch table for ${quick} in 10 students` },
   ];

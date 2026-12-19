@@ -101,6 +101,15 @@ describe('what it takes', () => {
     expect(tryFix(sample, { ...TODAY, minutes: minutes - 1 }, 150).share).toBeLessThan(0.8);
   });
 
+  it('does not suggest a mix when one more register is enough', () => {
+    const recipe = { ...SAMPLE, students: 130, work: 12 };
+    const day = rebuild({ id: '', ...watch(pretendLunch(recipe, seeded(3)), SAMPLE.setup, seeded(4)) });
+    const needs = whatItTakes(day, 0.7);
+    expect(needs.find((n) => n.id === 'lines')?.text).toBe('1 more register');
+    expect(needs.some((n) => n.id === 'both')).toBe(false);
+    expect(whatItTakes(sample).some((n) => n.id === 'both')).toBe(true);
+  });
+
   it('says so when a fix cannot get there alone', () => {
     expect(whatItTakes(sample, 0.99).find((n) => n.id === 'quick')?.text).toBeNull();
   });
