@@ -1,0 +1,33 @@
+[
+ {"scene": "title", "pre": 1.5, "lines": [
+  ["This is an entry in the Middle/High School division.", 0.35],
+  ["Twenty Minutes finds out how long students really get to eat lunch.", 0.7]]},
+ {"scene": "problem", "pre": 0.3, "lines": [
+  ["The bell schedule says how long lunch is. It doesn't say how long anyone gets to eat.", 0.45],
+  ["The CDC recommends at least 20 minutes once students sit down. Waiting in line doesn't count.", 0.45],
+  ["In one study, students with less than 20 minutes ate 13% less of their entrée, and 12% less of their vegetables, than students with 25 or more.", 0.8]]},
+ {"scene": "count", "pre": 0.4, "lines": [
+  ["To measure it, stand near the registers with a phone, and tap once for every tray that comes out.", 0.5],
+  ["Once a minute, look at the line, and say about how many people are in it.", 0.5],
+  ["The board shows how long the next student will get to eat. When that drops below 20 minutes, it turns red.", 0.5],
+  ["It works without Wi-Fi. And it counts trays, not people: no names, no photos.", 0.8]]},
+ {"scene": "seat", "pre": 0.4, "lines": [
+  ["After the bell, every line on this chart is one student. Gray is waiting. Blue is 20 minutes or more to eat. Red is less.", 0.5],
+  ["On this made-up sample day, only 61 of 176 students got 20 minutes. The last one got 7.", 0.8]]},
+ {"scene": "fix", "pre": 0.4, "lines": [
+  ["So what would fix it? The app replays the same lunch 400 times, with a change in place.", 0.45],
+  ["Today, 35 in 100 students get 20 minutes. One more register would make it 52.", 0.45],
+  ["Two waves, 10 minutes apart, would do better, without adding a register.", 0.45],
+  ["Or mix your own. One more register plus 5 more minutes gets to 90.", 0.9]]},
+ {"scene": "brief", "pre": 0.4, "lines": [
+  ["Then it writes one page for the principal: what was found, what could help, the sources, and what it can't tell you.", 0.9]]},
+ {"scene": "how", "pre": 0.4, "lines": [
+  ["How it was built: it's a web app in TypeScript and React, with no server.", 0.4],
+  ["Nobody taps when a student joins the line, so the app works that out from the trays and the looks at the line.", 0.4],
+  ["Its simulator matches the textbook formulas for waiting lines within 2%.", 0.4],
+  ["We also gave it 200 made-up lunches where the answer was known. Its prediction for one more register was typically about 1 point off.", 0.4],
+  ["No real cafeteria has been counted yet.", 0.8]]},
+ {"scene": "end", "pre": 0.4, "lines": [
+  ["Claude Code helped write the code and this video. The app itself uses no AI.", 0.45],
+  ["Twenty Minutes is free. It runs on the phone in your pocket.", 1.6]]}
+]
