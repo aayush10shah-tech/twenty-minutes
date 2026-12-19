@@ -12,7 +12,7 @@ export interface Source {
 export const SOURCES: Source[] = [
   {
     id: 1,
-    text: 'Centers for Disease Control and Prevention. Making Time for School Lunch.',
+    text: 'Centers for Disease Control and Prevention. Making Time for Lunch. Updated July 23, 2024.',
     url: 'https://www.cdc.gov/school-nutrition/school-meals/time-for-lunch.html',
   },
   {
@@ -24,7 +24,7 @@ export const SOURCES: Source[] = [
 
 /** Why 20 minutes matters. Every research claim carries the number of its source. */
 export const WHY = [
-  'The CDC recommends at least 20 minutes of seat time: the time to eat once students have a meal and are sitting down. Waiting in line does not count. [1]',
+  'The CDC recommends at least 20 minutes of seat time: the time students spend eating once they have a meal and are sitting down. Waiting in line does not count. [1]',
   'In a study of 1,001 students in grades 3 to 8, those with less than 20 minutes to eat ate 13% less of their entrée, 12% less of their vegetables and 10% less of their milk than students with at least 25 minutes. [2]',
 ];
 
@@ -66,14 +66,14 @@ export function writeBrief(count: Count, day: Day, menu: readonly MenuItem[], ne
       ];
 
   const better = stop ? [] : menu.filter((m) => m.share - s.share >= 0.03).slice(0, 4);
-  const reachable = stop ? [] : needs.filter((n) => n.text !== null);
+  const reachable = stop || s.share >= 0.9 ? [] : needs.filter((n) => n.text !== null);
   return {
     title: `How long do students get to eat at ${setup.name}?`,
     finding,
     fixes: better.map((m) => ({
       name: m.name,
       asks: m.asks,
-      result: `${inHundred(m.share)} in 100 students (usually ${inHundred(m.low)} to ${inHundred(m.high)})`,
+      result: `${inHundred(m.share)} in 100 (usually ${inHundred(m.low)} to ${inHundred(m.high)})`,
     })),
     needs: reachable.map((n) => n.text as string),
     method: `One person counted every tray that left a register and guessed the length of the line ${count.checks.length} times. No names, photos or recordings were taken. Seat time is what was left of the ${setup.length}-minute lunch after the tray came out, minus ${setup.walk} min to find a seat and ${setup.cleanup} min to clean up.`,
