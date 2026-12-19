@@ -15,7 +15,7 @@ const settled = (p) => p.locator('[aria-busy="true"]').waitFor({ state: 'detache
 {
   const c = await b.newContext({ viewport: { width: 1200, height: 800 }, deviceScaleFactor: 1.5 });
   const p = await c.newPage();
-  const shot = async (hash, name, prepare) => { await p.goto(base + hash); await p.reload(); await settled(p); await p.evaluate(() => document.fonts.ready); await prepare?.(); await p.waitForTimeout(350); await p.screenshot({ path: `../screenshots/${name}.png` }); };
+  const shot = async (hash, name, prepare) => { await p.goto(base + hash); await p.reload(); await settled(p); await p.evaluate(() => document.fonts.ready); await prepare?.(); await p.mouse.move(2, 2); await p.waitForTimeout(350); await p.screenshot({ path: `../screenshots/${name}.png` }); };
   await shot('#/', '01-start');
   await shot('#/seat/sample', '02-time-to-eat');
   await shot('#/fix/sample', '03-fixes', async () => { await p.getByRole('button', { name: /^Two waves, 10/ }).click(); await p.evaluate(() => window.scrollTo(0, 100)); });
