@@ -1,0 +1,104 @@
+{
+  "lunches": 200,
+  "theoryWorst": 1.9,
+  "medianWaitError": 18,
+  "bestRight": 92,
+  "bestNear": 100,
+  "accuracy": [
+    {
+      "id": "count",
+      "name": "Today, straight from the taps",
+      "typical": 0.3,
+      "nineIn10": 0.9,
+      "lean": 0
+    },
+    {
+      "id": "today",
+      "name": "Today, replayed by the simulator",
+      "typical": 0.9,
+      "nineIn10": 3.3,
+      "lean": 0.2
+    },
+    {
+      "id": "min5",
+      "name": "5 more minutes of lunch",
+      "typical": 0.7,
+      "nineIn10": 2.1,
+      "lean": 0.2
+    },
+    {
+      "id": "min10",
+      "name": "10 more minutes of lunch",
+      "typical": 0,
+      "nineIn10": 1.5,
+      "lean": 0.2
+    },
+    {
+      "id": "line2",
+      "name": "Two more registers",
+      "typical": 1.2,
+      "nineIn10": 3.4,
+      "lean": -0.2
+    },
+    {
+      "id": "line1",
+      "name": "One more register",
+      "typical": 1.1,
+      "nineIn10": 3.1,
+      "lean": 0.1
+    },
+    {
+      "id": "waves",
+      "name": "Two waves, 10 minutes apart",
+      "typical": 1.8,
+      "nineIn10": 6.1,
+      "lean": -1.5
+    },
+    {
+      "id": "quick",
+      "name": "Grab-and-go for 1 in 4",
+      "typical": 1.1,
+      "nineIn10": 3,
+      "lean": -0.2
+    },
+    {
+      "id": "faster",
+      "name": "2 seconds faster checkout",
+      "typical": 1.2,
+      "nineIn10": 3.3,
+      "lean": 0
+    }
+  ],
+  "human": [
+    {
+      "label": "Perfect counting",
+      "today": 0,
+      "oneMore": 2.7
+    },
+    {
+      "label": "3 in 100 trays missed, guesses 15% off",
+      "today": 1.1,
+      "oneMore": 3.1
+    },
+    {
+      "label": "10 in 100 trays missed, guesses 15% off",
+      "today": 1.8,
+      "oneMore": 3.2
+    },
+    {
+      "label": "20 in 100 trays missed, guesses 15% off",
+      "today": 3,
+      "oneMore": 2.9
+    },
+    {
+      "label": "3 in 100 trays missed, guesses 30% off",
+      "today": 0.9,
+      "oneMore": 5.3
+    },
+    {
+      "label": "3 in 100 trays missed, guesses 50% off",
+      "today": 0.9,
+      "oneMore": 13.8
+    }
+  ]
+}
